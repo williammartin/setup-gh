@@ -1,0 +1,67 @@
+name: Smoke test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+        gh-version:
+          - '2.91.0'
+          - latest
+
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: setup-gh
+        uses: ./
+        with:
+          gh-version: ${{ matrix.gh-version }}
+
+      - name: Verify gh is on PATH
+        shell: pwsh
+        run: |
+          $command = Get-Command gh -ErrorAction Stop
+          Write-Host "gh path: $($command.Source)"
+
+          $versionLine = (gh --version | Select-Object -First 1)
+          if ([string]::IsNullOrWhiteSpace($versionLine)) {
+            throw 'gh --version returned no output'
+          }
+
+          if ([string]::IsNullOrWhiteSpace('${{ steps.setup-gh.outputs.gh-version }}')) {
+            throw 'setup-gh output gh-version was empty'
+          }
+
+          Write-Host $versionLine
+          Write-Host "resolved output: ${{ steps.setup-gh.outputs.gh-version }}"
+
+      - name: Verify exact version
+        if: matrix.gh-version != 'latest'
+        shell: pwsh
+        run: |
+          $actual = (gh --version | Select-Object -First 1).Split(' ')[2]
+          $expected = '${{ matrix.gh-version }}'
+          $resolved = '${{ steps.setup-gh.outputs.gh-version }}'
+
+          if ($actual -ne $expected) {
+            throw "Expected gh version $expected, got $actual"
+          }
+
+          if ($resolved -ne $expected) {
+            throw "Expected action output $expected, got $resolved"
+          }

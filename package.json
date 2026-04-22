@@ -1,0 +1,55 @@
+{
+  "name": "setup-gh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "setup gh action",
+  "main": "lib/setup-gh.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc && ncc build src/setup-gh.ts -o dist",
+    "format": "prettier --write \"**/*.{ts,js,json,yml,yaml,md}\"",
+    "format-check": "prettier --check \"**/*.{ts,js,json,yml,yaml,md}\"",
+    "lint": "eslint --config ./.eslintrc.js \"**/*.ts\"",
+    "lint:fix": "npm run lint -- --fix",
+    "test": "jest --coverage",
+    "pre-checkin": "npm run format && npm run lint && npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/actions/setup-gh.git"
+  },
+  "keywords": [
+    "actions",
+    "gh",
+    "setup"
+  ],
+  "author": "GitHub",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/exec": "^1.1.1",
+    "@actions/http-client": "^2.2.3",
+    "@actions/tool-cache": "^2.0.1",
+    "semver": "^7.7.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^24.0.0",
+    "@types/semver": "^7.5.8",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@vercel/ncc": "^0.38.3",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.2",
+    "eslint-plugin-jest": "^28.11.0",
+    "eslint-plugin-node": "^11.1.0",
+    "jest": "^29.7.0",
+    "jest-circus": "^29.7.0",
+    "nock": "^14.0.4",
+    "prettier": "^3.5.3",
+    "ts-jest": "^29.3.2",
+    "typescript": "^5.8.3"
+  }
+}

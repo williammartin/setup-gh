@@ -1,0 +1,21 @@
+name: 'Setup GitHub CLI'
+description: 'Setup a GitHub CLI environment and add gh to the PATH'
+author: 'GitHub'
+inputs:
+  gh-version:
+    description: 'Exact version of GitHub CLI to install, or latest. Leading v is accepted.'
+    default: 'latest'
+  architecture:
+    description: 'Target architecture for GitHub CLI. Supported values include x64, x86, arm64, and arm.'
+  token:
+    description: Used to query cli/cli releases. The default value is typically sufficient on github.com.
+    default: ${{ github.server_url == 'https://github.com' && github.token || '' }}
+outputs:
+  gh-version:
+    description: 'The installed GitHub CLI version.'
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
+branding:
+  icon: terminal
+  color: gray-dark
